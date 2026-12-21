@@ -4,3 +4,5 @@
 
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
+ethiopian_business_customizations.patches.v1.create_custom_fields
+ethiopian_business_customizations.patches.v1.setup_payroll
