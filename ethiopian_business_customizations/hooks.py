@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext", "hrms"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -83,7 +83,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "ethiopian_business_customizations.install.before_install"
-# after_install = "ethiopian_business_customizations.install.after_install"
+after_install = "ethiopian_business_customizations.install.after_install"
 
 # Uninstallation
 # ------------
@@ -146,21 +146,21 @@ app_license = "mit"
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	"Sales Invoice": "ethiopian_business_customizations.overrides.sales_invoice.CustomSalesInvoice"
+}
 
 # Document Events
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Salary Slip": {
+		"validate": "ethiopian_business_customizations.payroll.set_employer_pension_amount",
+		"on_submit": "ethiopian_business_customizations.payroll.create_employer_pension_entry",
+		"on_cancel": "ethiopian_business_customizations.payroll.cancel_employer_pension_entry",
+	}
+}
 
 # Scheduled Tasks
 # ---------------
@@ -263,4 +263,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
